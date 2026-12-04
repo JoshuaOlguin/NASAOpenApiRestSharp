@@ -11,7 +11,11 @@ namespace NASAOpenApiRestSharp.Tests
         protected const string NeoLookupResource = "neo";
         protected const string NeoBrowseResource = "neo/browse";
         protected static readonly (string Start, string End) ValidRange = ("2026-10-01", "2026-10-07");
-        protected static readonly string ApiKey = "C7jh7pPCpfBBRzz9jQnkg6wFdD6HqprnL9JwrWqB";
+        protected static string ApiKey =>
+            Environment.GetEnvironmentVariable("NASA_API_KEY") is { Length: > 0 } key
+                ? key
+                : throw new InvalidOperationException(
+                    "Missing environment variable: NASA_API_KEY.");
 
         private static readonly JsonSerializerOptions JsonOptions = new()
         {
